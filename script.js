@@ -140,6 +140,7 @@ emailjs.sendForm(
   this
 )
 
+
 // ==========================
 // EMAILJS
 // ==========================
@@ -147,37 +148,35 @@ emailjs.sendForm(
 // Initialize EmailJS
 emailjs.init("uh2LKJIjDruLnAl4P");
 
-
 // Contact Form
-const contactForm =
-  document.getElementById("contact-form");
+const contactForm = document.getElementById("contact-form");
 
-contactForm.addEventListener("submit", function(e){
+contactForm.addEventListener("submit", function(e) {
 
-  e.preventDefault();
+    e.preventDefault();
 
-  emailjs.sendForm(
+    console.log("Is valid form:", contactForm instanceof HTMLFormElement);
 
-    "service_7n6sjvu",
-  "template_nek039c",
-    this
+    emailjs.sendForm(
+        "service_7n6sjvu",
+        "template_nek039c",
+        contactForm
+    )
+    .then((response) => {
 
-  )
+        console.log("SUCCESS:", response);
 
-  .then(() => {
+        alert("Message Sent Successfully!");
 
-    alert("Message Sent Successfully!");
+        contactForm.reset();
 
-    contactForm.reset();
+    })
+    .catch((error) => {
 
-  })
+        console.log("EMAILJS ERROR:", error);
 
-  .catch((error) => {
+        alert("Failed to send message!");
 
-    console.log(error);
-
-    alert("Failed to send message!");
-
-  });
+    });
 
 });
